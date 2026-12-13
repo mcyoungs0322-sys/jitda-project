@@ -125,6 +125,23 @@ function distributeRubricPoints(total, count) {
   const each = Math.floor(total / count), remainder = total - each * count;
   return Array.from({ length: count }, (_, index) => each + (index < remainder ? 1 : 0));
 }
+function normalizeRubricPointTotal(criteria, target) {
+  if (!criteria.length) return criteria;
+  const current = criteria.reduce((sum, item) => sum + Math.max(0, Number(item.points) || 0), 0);
+  if (current === target) return criteria;
+  if (!current) {
+    const points = distributeRubricPoints(target, criteria.length);
+    return criteria.map((item, index) => ({ ...item, points: points[index] }));
+  }
+  const scaled = criteria.map(item => {
+    const exact = Math.max(0, Number(item.points) || 0) / current * target;
+    return { ...item, points: Math.floor(exact), fraction: exact - Math.floor(exact) };
+  });
+  let remainder = target - scaled.reduce((sum, item) => sum + item.points, 0);
+  const order = scaled.map((item, index) => ({ index, fraction: item.fraction })).sort((a, b) => b.fraction - a.fraction);
+  for (let index = 0; index < remainder; index += 1) scaled[order[index % order.length].index].points += 1;
+  return scaled.map(({ fraction: _fraction, ...item }) => item);
+}
 function partialCriteria(question, maxScore) {
   if (Array.isArray(question.partialCredit) && question.partialCredit.length) return question.partialCredit.map(item => ({
     label: String(item.label || '부분 기준'),
@@ -222,6 +239,8 @@ function normalizeGeneratedQuestions(value) {
       if (!Array.isArray(raw.options) || raw.options.length !== 4) throw new Error('객관식 보기는 네 개여야 합니다.');
       question.options = raw.options.map(option => String(option).trim());
       if (question.options.some(option => !option) || !question.options.includes(answer)) throw new Error('객관식 정답은 네 보기 중 하나와 일치해야 합니다.');
+      question.keywords = [];
+      question.partialCredit = [];
     } else {
       question.keywords = Array.isArray(raw.keywords) ? raw.keywords.map(item => String(item).trim()).filter(Boolean).slice(0, 8) : [];
       question.acceptedAnswers = type === '단답형' && Array.isArray(raw.acceptedAnswers) ? raw.acceptedAnswers.map(item => String(item).trim()).filter(Boolean).slice(0, 5) : [];
@@ -232,6 +251,8 @@ function normalizeGeneratedQuestions(value) {
         const points = distributeRubricPoints(scores[index], criteria.length);
         question.partialCredit = criteria.map((keyword, criterionIndex) => ({ label: `핵심 내용: ${keyword}`, keywords: [keyword], points: points[criterionIndex] }));
       }
+      question.partialCredit = normalizeRubricPointTotal(question.partialCredit, scores[index]);
+      if (question.partialCredit.reduce((sum, item) => sum + item.points, 0) !== scores[index]) throw new Error(`${index + 1}번 문항 부분 점수 기준의 합계가 ${scores[index]}점이 아닙니다.`);
     }
     return question;
   });
@@ -567,7 +588,46 @@ async function handleApi(req, res, url) {
     const standards = Array.isArray(body.standards) ? body.standards.filter(item => item && typeof item.code === 'string' && typeof item.text === 'string') : [];
     if (!grade || !subject || !unit || !standards.length) return sendJson(res, 400, { error: '학년, 과목, 단원·주제와 성취기준을 먼저 선택해 주세요.' });
     if (unit.length > 160 || standards.length > 10 || standards.some(item => item.text.length > 1000)) return sendJson(res, 400, { error: '입력한 단원·주제나 성취기준이 너무 깁니다.' });
-    return sendJson(res, 503, { error: '짓다에 등록한 AI 연동의 호출 주소와 요청 형식이 아직 연결되지 않았습니다. 현재는 교육과정 예시 문항을 사용합니다.', code: 'JITDA_AI_ENDPOINT_REQUIRED' });
+    if (!process.env.UPSTAGE_API_KEY) return sendJson(res, 503, { error: 'Upstage API 키가 설정되지 않았습니다. 안전한 환경 설정을 확인해 주세요.', code: 'UPSTAGE_API_KEY_MISSING' });
+    const schema = {
+      type: 'object',
+      properties: { questions: { type: 'array', items: { type: 'object', properties: {
+        type: { type: 'string', enum: ['객관식', '단답형', '서술형'] },
+        text: { type: 'string' },
+        options: { type: 'array', items: { type: 'string' } },
+        answer: { type: 'string' },
+        exampleAnswer: { type: 'string' },
+        rubric: { type: 'string' },
+        keywords: { type: 'array', items: { type: 'string' } },
+        acceptedAnswers: { type: 'array', items: { type: 'string' } },
+        partialCredit: { type: 'array', items: { type: 'object', properties: {
+          label: { type: 'string' }, keywords: { type: 'array', items: { type: 'string' } }, points: { type: 'integer' },
+        }, required: ['label', 'keywords', 'points'], additionalProperties: false } },
+      }, required: ['type', 'text', 'options', 'answer', 'exampleAnswer', 'rubric', 'keywords', 'acceptedAnswers', 'partialCredit'], additionalProperties: false } } },
+      required: ['questions'], additionalProperties: false,
+    };
+    const prompt = `초등학교 ${grade} ${subject} 평가 문항을 한국어로 만듭니다. 단원·주제: ${unit}\n성취기준:\n${standards.map(item => `[${item.code}] ${item.text}`).join('\n')}\n총 3문항을 반드시 순서대로 만드세요. 1번은 객관식 4보기, 정답은 보기와 완전히 같은 문장. 2번은 짧게 답하는 단답형. 3번은 풀이·근거를 쓰는 서술형. 배점은 각각 30, 30, 40점입니다. 모든 문항에 실제 학년 수준에 맞는 문제, 모범 예시 답(exampleAnswer), 학생이 이해하기 쉬운 구체적 교사용 채점 기준(rubric)을 만드세요. 단답형과 서술형에는 각 부분 기준(partialCredit)을 넣고, 기준 점수의 합은 해당 문항 배점과 정확히 같게 하세요. 기준마다 어떤 핵심 단어나 의미를 보면 인정할지 keywords에 넣으세요. 단답형 허용 표기는 acceptedAnswers에 넣습니다. 서술형 부분 기준은 질문에서 요구한 요소를 각각 나누어 채점하세요. 객관식 오답 보기는 같은 단원에서 흔히 하는 오개념으로 구성하고 정답만 하나 있게 하세요. JSON 형식에 맞추고 추가 설명은 쓰지 마세요.`;
+    let upstream;
+    try {
+      upstream = await fetch('https://api.upstage.ai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${process.env.UPSTAGE_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'solar-pro-4', messages: [{ role: 'user', content: prompt }], response_format: { type: 'json_schema', json_schema: { name: 'elementary_assessment', strict: true, schema } }, max_tokens: 3000, temperature: 0.3 }),
+        signal: AbortSignal.timeout(30000),
+      });
+    } catch {
+      return sendJson(res, 502, { error: 'Upstage에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.' });
+    }
+    if (!upstream.ok) {
+      console.error('Upstage assessment generation failed with status:', upstream.status);
+      return sendJson(res, 502, { error: 'Upstage AI가 평가 초안을 만들지 못했습니다. API 키와 사용 한도를 확인해 주세요.' });
+    }
+    const response = await upstream.json();
+    const text = response.choices?.[0]?.message?.content;
+    let generated;
+    try { generated = JSON.parse(text || ''); } catch { return sendJson(res, 502, { error: 'Upstage AI 응답을 평가 문항으로 읽지 못했습니다. 다시 시도해 주세요.' }); }
+    try { return sendJson(res, 200, { questions: normalizeGeneratedQuestions(generated), source: 'upstage' }); }
+    catch (error) { return sendJson(res, 502, { error: `AI 문항 형식을 확인해 주세요: ${error.message}` }); }
   }
 
   if (req.method === 'POST' && pathname === '/api/assessments') {
