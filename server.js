@@ -28,9 +28,9 @@ const sampleAssessments = [
     standard: '[6수01-08] 분모가 다른 분수의 덧셈과 뺄셈의 계산 원리를 탐구하고 그 계산을 할 수 있다.',
     date: '예시 평가', status: 'live', submitted: 0, total: 24, isSample: true,
     questions: [
-      { type: '객관식', text: '1/2 + 1/3의 값은 얼마인가요?', options: ['5/6', '2/5', '1/5', '5/5'], answer: '5/6', score: 30 },
-      { type: '단답형', text: '3/4 - 1/6을 계산한 값을 기약분수로 쓰세요.', answer: '7/12', exampleAnswer: '7/12', acceptedAnswers: ['7⁄12'], rubric: '기약분수 7/12를 정확히 씀', score: 30 },
-      { type: '서술형', text: '1/2 + 1/3을 계산할 때 분모를 통분하는 까닭과 계산 과정을 설명해 보세요.', answer: '분모가 다른 분수는 바로 더할 수 없어 분모를 6으로 통분합니다. 3/6+2/6=5/6입니다.', exampleAnswer: '분모가 다른 분수는 바로 더할 수 없어 분모를 6으로 통분합니다. 3/6+2/6=5/6입니다.', keywords: ['분모', '통분', '6', '5/6'], rubric: '통분하는 까닭과 계산 과정(3/6+2/6=5/6)을 설명함', score: 40 },
+      { type: '객관식', text: '1/2 + 1/3의 값은 얼마인가요?', options: ['5/6', '2/5', '1/5', '5/5'], answer: '5/6', exampleAnswer: '5/6', rubric: '보기 중 정답을 하나 선택함', score: 30 },
+      { type: '단답형', text: '3/4 - 1/6을 계산한 값을 기약분수로 쓰세요.', answer: '7/12', exampleAnswer: '7/12', acceptedAnswers: ['7⁄12'], rubric: '기약분수 7/12를 정확히 씀', partialCredit: [{ label: '분자를 바르게 계산함', keywords: ['7'], points: 15 }, { label: '분모를 바르게 통분함', keywords: ['12'], points: 15 }], score: 30 },
+      { type: '서술형', text: '1/2 + 1/3을 계산할 때 분모를 통분하는 까닭과 계산 과정을 설명해 보세요.', answer: '분모가 다른 분수는 바로 더할 수 없어 분모를 6으로 통분합니다. 3/6+2/6=5/6입니다.', exampleAnswer: '분모가 다른 분수는 바로 더할 수 없어 분모를 6으로 통분합니다. 3/6+2/6=5/6입니다.', keywords: ['분모', '통분', '3/6', '2/6', '5/6'], rubric: '통분하는 까닭과 계산 과정(3/6+2/6=5/6)을 설명함', partialCredit: [{ label: '분모가 달라 통분해야 함을 설명함', keywords: ['분모', '통분'], points: 12 }, { label: '통분한 뒤 분자끼리 더함', keywords: ['3/6', '2/6'], points: 14 }, { label: '계산 결과 5/6을 씀', keywords: ['5/6'], points: 14 }], score: 40 },
     ],
   },
   {
@@ -39,9 +39,9 @@ const sampleAssessments = [
     standard: '[6국01-03] 주제와 관련하여 궁금한 내용을 질문하며 적극적으로 듣고 말한다.',
     date: '예시 평가', status: 'live', submitted: 0, total: 24, isSample: true,
     questions: [
-      { type: '객관식', text: '모둠에서 ‘우리 학교에 더 필요한 쉼터’를 이야기하고 있어요. 주제와 관련해 알맞은 질문은 무엇인가요?', options: ['쉼터를 주로 언제 이용하면 좋을까요?', '오늘 점심 메뉴는 무엇이었나요?', '집에 어떤 색 연필이 있나요?', '주말에 본 영화는 재미있었나요?'], answer: '쉼터를 주로 언제 이용하면 좋을까요?', score: 30 },
-      { type: '단답형', text: '친구의 의견을 더 듣기 위해 주제와 관련한 질문을 한 문장으로 써 보세요.', answer: '친구들은 어떤 쉼터에서 쉬고 싶나요?', exampleAnswer: '친구들은 어떤 쉼터에서 쉬고 싶나요?', keywords: ['쉼터', '무엇', '어떤', '어디', '언제', '왜'], acceptedAnswers: [], rubric: '쉼터 주제와 관련된 궁금한 점을 질문함', score: 30 },
-      { type: '서술형', text: '‘우리 학교에 더 필요한 쉼터’를 주제로 친구에게 질문을 한 가지 쓰고, 그 질문을 한 까닭을 설명해 보세요.', answer: '어떤 쉼터가 필요한지 질문하고, 친구들의 의견을 모아 학교에 필요한 공간을 정하기 위해서라고 설명합니다.', exampleAnswer: '어떤 쉼터가 필요한지 질문하고, 친구들의 의견을 모아 학교에 필요한 공간을 정하기 위해서라고 설명합니다.', keywords: ['쉼터', '질문', '의견', '필요'], rubric: '주제에 맞는 구체적 질문과 질문한 까닭을 모두 제시함', score: 40 },
+      { type: '객관식', text: '모둠에서 ‘우리 학교에 더 필요한 쉼터’를 이야기하고 있어요. 주제와 관련해 알맞은 질문은 무엇인가요?', options: ['쉼터를 주로 언제 이용하면 좋을까요?', '오늘 점심 메뉴는 무엇이었나요?', '집에 어떤 색 연필이 있나요?', '주말에 본 영화는 재미있었나요?'], answer: '쉼터를 주로 언제 이용하면 좋을까요?', exampleAnswer: '쉼터를 주로 언제 이용하면 좋을까요?', rubric: '주제와 관련된 질문을 고름', score: 30 },
+      { type: '단답형', text: '친구의 의견을 더 듣기 위해 주제와 관련한 질문을 한 문장으로 써 보세요.', answer: '친구들은 어떤 쉼터에서 쉬고 싶나요?', exampleAnswer: '친구들은 어떤 쉼터에서 쉬고 싶나요?', keywords: ['쉼터', '질문'], acceptedAnswers: [], rubric: '쉼터 주제와 관련된 궁금한 점을 질문함', partialCredit: [{ label: '질문이 쉼터 주제와 관련됨', keywords: ['쉼터'], points: 15 }, { label: '질문 형식으로 친구 의견을 물음', keywords: ['어떤','무엇','어디','언제','왜','생각','질문','싶'], points: 15 }], score: 30 },
+      { type: '서술형', text: '‘우리 학교에 더 필요한 쉼터’를 주제로 친구에게 질문을 한 가지 쓰고, 그 질문을 한 까닭을 설명해 보세요.', answer: '어떤 쉼터가 필요한지 질문하고, 친구들의 의견을 모아 학교에 필요한 공간을 정하기 위해서라고 설명합니다.', exampleAnswer: '어떤 쉼터가 필요한지 질문하고, 친구들의 의견을 모아 학교에 필요한 공간을 정하기 위해서라고 설명합니다.', keywords: ['쉼터','질문','의견','필요','친구'], rubric: '주제에 맞는 구체적 질문과 질문한 까닭을 모두 제시함', partialCredit: [{ label: '쉼터 주제에 맞는 질문을 씀', keywords: ['쉼터','질문'], points: 20 }, { label: '질문한 까닭을 설명함', keywords: ['의견','친구','알아','모으','필요'], points: 20 }], score: 40 },
     ],
   },
   {
@@ -49,9 +49,9 @@ const sampleAssessments = [
     grade: '5학년', standard: '[6과02-02] 빛이 나아가는 현상을 관찰하여 빛이 직진, 반사, 굴절하는 성질이 있음을 말할 수 있다.',
     date: '6월 20일', status: 'draft', submitted: 0, total: 24,
     questions: [
-      { type: '객관식', text: '거울에 비친 빛이 되돌아오는 현상은 무엇인가요?', options: ['빛의 반사', '빛의 굴절', '빛의 흡수', '빛의 분산'], answer: '빛의 반사', score: 30 },
-      { type: '단답형', text: '빛이 물속으로 들어갈 때 진행 방향이 꺾이는 현상을 무엇이라고 하나요?', answer: '굴절', exampleAnswer: '굴절', acceptedAnswers: ['빛의 굴절'], rubric: '빛의 굴절이라고 씀', score: 30 },
-      { type: '서술형', text: '생활 속에서 빛의 직진, 반사, 굴절 중 하나를 볼 수 있는 예와 그 까닭을 설명해 보세요.', answer: '거울에 얼굴이 비치는 것은 빛이 거울에서 반사되기 때문입니다.', exampleAnswer: '거울에 얼굴이 비치는 것은 빛이 거울에서 반사되기 때문입니다.', keywords: ['거울', '빛', '반사'], rubric: '생활 사례와 빛의 성질이 나타나는 까닭을 설명함', score: 40 },
+      { type: '객관식', text: '거울에 비친 빛이 되돌아오는 현상은 무엇인가요?', options: ['빛의 반사', '빛의 굴절', '빛의 흡수', '빛의 분산'], answer: '빛의 반사', exampleAnswer: '빛의 반사', rubric: '보기 중 빛의 반사를 고름', score: 30 },
+      { type: '단답형', text: '빛이 물속으로 들어갈 때 진행 방향이 꺾이는 현상을 무엇이라고 하나요?', answer: '굴절', exampleAnswer: '굴절', acceptedAnswers: ['빛의 굴절'], rubric: '빛의 굴절이라고 씀', partialCredit: [{ label: '빛과 관련된 현상을 씀', keywords: ['빛'], points: 10 }, { label: '굴절 현상이라고 씀', keywords: ['굴절','꺾'], points: 20 }], score: 30 },
+      { type: '서술형', text: '생활 속에서 빛의 직진, 반사, 굴절 중 하나를 볼 수 있는 예와 그 까닭을 설명해 보세요.', answer: '거울에 얼굴이 비치는 것은 빛이 거울에서 반사되기 때문입니다.', exampleAnswer: '거울에 얼굴이 비치는 것은 빛이 거울에서 반사되기 때문입니다.', keywords: ['거울', '빛', '반사'], rubric: '생활 사례와 빛의 성질이 나타나는 까닭을 설명함', partialCredit: [{ label: '생활 속 예를 듦', keywords: ['거울','물','숟가락','렌즈','그림자'], points: 12 }, { label: '빛의 성질을 언급함', keywords: ['빛','반사','굴절','직진'], points: 14 }, { label: '그 까닭이나 진행 변화를 설명함', keywords: ['때문','방향','되돌','꺾','바뀌'], points: 14 }], score: 40 },
     ],
   },
 ];
@@ -120,6 +120,55 @@ function shortAcceptedAnswers(question) {
   if (question.answer === '80점') values.push('80');
   return values.map(normalizeAnswer).filter(Boolean);
 }
+function distributeRubricPoints(total, count) {
+  if (!count) return [];
+  const each = Math.floor(total / count), remainder = total - each * count;
+  return Array.from({ length: count }, (_, index) => each + (index < remainder ? 1 : 0));
+}
+function partialCriteria(question, maxScore) {
+  if (Array.isArray(question.partialCredit) && question.partialCredit.length) return question.partialCredit.map(item => ({
+    label: String(item.label || '부분 기준'),
+    keywords: Array.isArray(item.keywords) ? item.keywords.map(String) : [],
+    points: Math.max(0, Number(item.points) || 0),
+  })).filter(item => item.points > 0);
+  const terms = Array.isArray(question.keywords) && question.keywords.length
+    ? question.keywords
+    : extractRubricKeywords(`${question.rubric || ''} ${question.exampleAnswer || question.answer || ''}`);
+  const points = distributeRubricPoints(maxScore, terms.length);
+  return terms.map((term, index) => ({ label: term, keywords: [term], points: points[index] }));
+}
+function matchesAny(response, words) {
+  return (words || []).some(word => containsRubricTerm(response, word));
+}
+function characterSimilarity(first, second) {
+  const previous = Array.from({ length: second.length + 1 }, (_, index) => index);
+  for (let row = 1; row <= first.length; row += 1) {
+    const current = [row];
+    for (let column = 1; column <= second.length; column += 1) current[column] = Math.min(current[column - 1] + 1, previous[column] + 1, previous[column - 1] + (first[row - 1] === second[column - 1] ? 0 : 1));
+    for (let column = 0; column <= second.length; column += 1) previous[column] = current[column];
+  }
+  return 1 - previous[second.length] / Math.max(first.length, second.length);
+}
+function shortAnswerPartialScore(question, answer, maxScore) {
+  const criteria = partialCriteria(question, maxScore);
+  const matched = criteria.filter(item => matchesAny(answer, item.keywords));
+  const keywordScore = matched.reduce((sum, item) => sum + item.points, 0);
+  if (keywordScore > 0) return { score: Math.min(maxScore, keywordScore), matched };
+
+  // 숫자·분수처럼 핵심 구성 요소 중 일부만 맞은 경우도 부분 점수를 제안합니다.
+  const expectedNumbers = String(question.exampleAnswer || question.answer || '').match(/\d+/g) || [];
+  const actualNumbers = String(answer || '').match(/\d+/g) || [];
+  if (expectedNumbers.length >= 2 && actualNumbers.length >= 2) {
+    const common = expectedNumbers.filter((number, index) => actualNumbers.includes(number) && expectedNumbers.indexOf(number) === index).length;
+    if (common) return { score: Math.min(maxScore - 1, Math.round(maxScore * common / expectedNumbers.length)), matched: [{ label: '정답의 숫자 일부가 맞음', points: common }] };
+  }
+  const expected = normalizeAnswer(question.exampleAnswer || question.answer), actual = normalizeAnswer(answer);
+  if (expected.length >= 3 && actual.length >= 3) {
+    const similarity = characterSimilarity(expected, actual);
+    if (similarity >= 0.58) return { score: Math.max(1, Math.min(maxScore - 1, Math.round(maxScore * similarity * 0.6))), matched: [{ label: '예시 답과 일부 표현이 유사함', points: 0 }] };
+  }
+  return { score: 0, matched: [] };
+}
 function gradeAssessmentSubmission(assessment, answers) {
   let total = 0;
   let needsTeacher = false;
@@ -130,31 +179,31 @@ function gradeAssessmentSubmission(assessment, answers) {
       const correct = answer === question.answer;
       const score = correct ? points : 0;
       total += score;
-      return { score, maxScore: points, status: correct ? 'correct' : 'incorrect', feedback: correct ? '정답이에요. 개념을 정확하게 이해했어요.' : `정답은 ‘${question.answer}’예요. 보기를 다시 읽고 핵심 개념을 확인해 보세요.` };
+      return { score, maxScore: points, status: correct ? 'correct' : 'incorrect', studentFeedback: correct ? '정답이에요! 핵심 개념을 잘 이해했어요.' : '괜찮아요. 보기를 다시 읽고 어떤 내용이 알맞은지 살펴봐요.' };
     }
     if (question.type === '단답형') {
       const normalized = normalizeAnswer(answer);
       const accepted = shortAcceptedAnswers(question);
       const correct = Boolean(normalized) && accepted.some(value => value === normalized);
-      const score = correct ? points : 0;
+      const partial = correct ? { score: points, matched: partialCriteria(question, points) } : shortAnswerPartialScore(question, answer, points);
+      const score = partial.score;
       total += score;
       needsTeacher = true;
-      return { score, maxScore: points, status: correct ? 'suggested-correct' : 'teacher-check', feedback: correct ? '예시 답과 일치해요. 교사가 마지막으로 확인해 주세요.' : `예시 답안은 ‘${question.exampleAnswer || question.answer}’이에요. 비슷한 표현인지 교사가 확인해 주세요.` };
+      const studentFeedback = correct ? '핵심 답을 정확히 찾았어요! 단위나 풀이 표기도 확인해 봐요.' : score ? '답의 일부에서 맞는 내용을 찾았어요. 예시 답과 비교해 빠진 부분을 살펴봐요.' : '좋은 시도예요. 예시 답을 참고해 핵심 낱말이나 계산을 다시 확인해 봐요.';
+      return { score, maxScore: points, status: correct ? 'suggested-correct' : 'teacher-check', matchedCriteria: partial.matched.map(item => item.label), studentFeedback, teacherReviewNote: `${partial.matched.length}개 단답 채점 기준이 일치해 ${score}/${points}점으로 제안했습니다. 동등한 표현인지 확인해 주세요.` };
     }
     needsTeacher = true;
-    const keywords = Array.isArray(question.keywords) ? question.keywords : [];
-    const matched = keywords.filter(word => containsRubricTerm(answer, word));
-    const coverage = keywords.length ? matched.length / keywords.length : (answer.length >= 35 ? 0.65 : answer.length >= 12 ? 0.4 : 0);
-    const score = Math.max(0, Math.min(points, Math.round(points * coverage)));
+    const criteria = partialCriteria(question, points);
+    const matched = criteria.filter(item => matchesAny(answer, item.keywords));
+    const score = Math.max(0, Math.min(points, matched.reduce((sum, item) => sum + item.points, 0)));
     total += score;
-    const feedback = !answer ? '아직 답을 입력하지 않았어요. 답안이 비어 있는지 확인해 주세요.' : matched.length ? `답안에서 핵심어 ${matched.length}개(${matched.join(', ')})를 찾았어요. 풀이와 근거를 교사가 확인해 주세요.` : '핵심어가 뚜렷하지 않아 교사의 직접 검토가 필요해요.';
-    return { score, maxScore: points, status: 'teacher-check', matchedKeywords: matched, feedback };
+    const studentFeedback = !answer ? '답안이 비어 있어요. 배운 내용을 떠올려 한 문장씩 써 볼까요?' : score >= points * 0.75 ? '핵심 내용을 잘 담았어요! 풀이와 이유를 설명한 점이 좋아요.' : score > 0 ? '중요한 내용을 일부 잘 담았어요. 예시 답을 참고해 빠진 설명을 한 가지 더 보태 봐요.' : '좋은 시도예요. 배운 개념과 문제의 조건을 연결해 다시 설명해 봐요.';
+    const teacherReviewNote = !answer ? '서술형 답안이 비어 있어 직접 확인이 필요합니다.' : `${matched.length}/${criteria.length}개 채점 기준(${matched.map(item => item.label).join(', ') || '일치 항목 없음'})을 반영해 ${score}/${points}점으로 제안했습니다. 표현의 의미와 근거를 확인해 주세요.`;
+    return { score, maxScore: points, status: 'teacher-check', matchedCriteria: matched.map(item => item.label), studentFeedback, teacherReviewNote };
   });
-  const objectiveResult = results[0];
-  const feedback = objectiveResult?.status === 'incorrect'
-    ? `객관식 문항을 다시 살펴봐요. ${results[1]?.feedback || ''} 서술형 답안은 선생님이 확인할게요.`
-    : '객관식은 자동으로 확인했고, 단답형·서술형은 선생님이 답안과 채점 제안을 확인한 뒤 결과를 공개합니다.';
-  return { automaticScore: total, needsTeacher, gradingDetails: results, automaticFeedback: feedback };
+  const studentFeedback = `답안을 끝까지 작성해 줘서 고마워요. ${results.map((item, index) => `${index + 1}번: ${item.studentFeedback}`).join(' ')}`;
+  const teacherReviewNote = `교사용 채점 검토: 자동 점수 제안은 ${total}/100점입니다. 단답형·서술형은 부분 기준을 바탕으로 한 참고 점수이므로, 학생 답의 뜻과 풀이 근거를 확인해 최종 점수와 학생용 피드백을 정해 주세요.`;
+  return { automaticScore: total, needsTeacher, gradingDetails: results, automaticFeedback: studentFeedback, teacherReviewNote };
 }
 
 function normalizeGeneratedQuestions(value) {
@@ -176,7 +225,13 @@ function normalizeGeneratedQuestions(value) {
     } else {
       question.keywords = Array.isArray(raw.keywords) ? raw.keywords.map(item => String(item).trim()).filter(Boolean).slice(0, 8) : [];
       question.acceptedAnswers = type === '단답형' && Array.isArray(raw.acceptedAnswers) ? raw.acceptedAnswers.map(item => String(item).trim()).filter(Boolean).slice(0, 5) : [];
+      question.partialCredit = Array.isArray(raw.partialCredit) ? raw.partialCredit.map(item => ({ label: String(item.label || '').trim(), keywords: Array.isArray(item.keywords) ? item.keywords.map(String) : [], points: Number(item.points) || 0 })).filter(item => item.label && item.keywords.length && item.points > 0) : [];
       if (type === '서술형' && !question.keywords.length) question.keywords = extractRubricKeywords(`${exampleAnswer} ${rubric}`).slice(0, 5);
+      if (!question.partialCredit.length) {
+        const criteria = question.keywords.length ? question.keywords : extractRubricKeywords(`${exampleAnswer} ${rubric}`).slice(0, 4);
+        const points = distributeRubricPoints(scores[index], criteria.length);
+        question.partialCredit = criteria.map((keyword, criterionIndex) => ({ label: `핵심 내용: ${keyword}`, keywords: [keyword], points: points[criterionIndex] }));
+      }
     }
     return question;
   });
@@ -197,7 +252,7 @@ function fixedThreeQuestionFormat(assessment) {
       '6과02-02':'숟가락을 물컵에 넣으면 꺾여 보입니다. 공기에서 물로 들어가는 빛이 굴절하기 때문입니다.',
       '6수01-08':'분모가 다른 분수는 바로 더할 수 없어서 분모를 6으로 통분합니다. 3/6+2/6=5/6입니다.'
     };
-    const changed = old.some(question => !question.exampleAnswer || !question.rubric || (question.type === '서술형' && (!Array.isArray(question.keywords) || !question.answer || question.answer.startsWith('성취기준의 핵심 내용:'))) || (question.type === '단답형' && (!Array.isArray(question.acceptedAnswers) || !question.answer || question.answer.includes('선택한 성취기준의 핵심 답'))));
+    const changed = old.some(question => !question.exampleAnswer || !question.rubric || (question.type !== '객관식' && (!Array.isArray(question.partialCredit) || !question.partialCredit.length)) || (question.type === '서술형' && (!Array.isArray(question.keywords) || !question.answer || question.answer.startsWith('성취기준의 핵심 내용:'))) || (question.type === '단답형' && (!Array.isArray(question.acceptedAnswers) || !question.answer || question.answer.includes('선택한 성취기준의 핵심 답'))));
     for (const [index, question] of old.entries()) {
       question.exampleAnswer ||= question.answer;
       question.rubric ||= question.type === '객관식' ? '정답 선택지를 정확히 고름' : question.type === '단답형' ? '예시 답안과 같거나 의미가 같은 짧은 답을 씀' : '핵심 개념을 설명하고 풀이 또는 근거를 제시함';
@@ -205,11 +260,21 @@ function fixedThreeQuestionFormat(assessment) {
         if (!question.answer || question.answer.includes('선택한 성취기준의 핵심 답')) question.answer = shortExamples[code] || `${assessment.unit || assessment.title}의 핵심 낱말`;
         question.exampleAnswer = question.answer;
         question.acceptedAnswers ||= [];
+        if (!question.partialCredit?.length) {
+          const terms = question.keywords?.length ? question.keywords : extractRubricKeywords(question.exampleAnswer).slice(0, 3);
+          const points = distributeRubricPoints(Number(question.score) || 30, Math.max(1, terms.length));
+          question.partialCredit = terms.map((keyword, criterionIndex) => ({ label: `핵심 답: ${keyword}`, keywords: [keyword], points: points[criterionIndex] }));
+        }
       }
       if (question.type === '서술형') {
         if (!question.answer || question.answer.startsWith('성취기준의 핵심 내용:')) question.answer = essayExamples[code] || `${assessment.unit || assessment.title}의 핵심 개념을 사례에 적용하고 그 까닭을 설명합니다.`;
         question.exampleAnswer = question.answer;
         question.keywords ||= extractRubricKeywords(`${question.rubric} ${assessment.standard}`).slice(0, 4);
+        if (!question.partialCredit?.length) {
+          const terms = question.keywords.length ? question.keywords : extractRubricKeywords(question.exampleAnswer).slice(0, 4);
+          const points = distributeRubricPoints(Number(question.score) || 40, Math.max(1, terms.length));
+          question.partialCredit = terms.map((keyword, criterionIndex) => ({ label: `핵심 내용: ${keyword}`, keywords: [keyword], points: points[criterionIndex] }));
+        }
       }
       if (question.type === '객관식' && index === 0) question.exampleAnswer = question.answer;
     }
@@ -366,6 +431,7 @@ function publicSubmission(submission, includePrivate) {
   if (!includePrivate) {
     delete safe.automaticScore;
     delete safe.automaticFeedback;
+    delete safe.teacherReviewNote;
     delete safe.gradingDetails;
   }
   if (!includePrivate && !submission.reviewed) {
@@ -373,45 +439,14 @@ function publicSubmission(submission, includePrivate) {
     delete safe.feedback;
     delete safe.automaticScore;
     delete safe.automaticFeedback;
+    delete safe.teacherReviewNote;
     delete safe.gradingDetails;
   }
   return safe;
 }
 
 function automaticGrade(assessment, answers) {
-  let score = 0;
-  let needsTeacher = false;
-  const gradingDetails = assessment.questions.map((question, index) => {
-    const response = String(answers[index] || '').trim();
-    const maxScore = Number(question.score) || 0;
-    const expected = normalizeAnswer(question.answer);
-    if (question.type === '객관식') {
-      const correct = response === question.answer;
-      const earned = correct ? maxScore : 0;
-      score += earned;
-      return { score: earned, maxScore, status: correct ? '정답' : '다시 확인', feedback: correct ? '정답이에요. 이 문항은 자동으로 채점했어요.' : `정답 예시는 ‘${question.exampleAnswer || question.answer}’예요. 개념을 다시 살펴보세요.` };
-    }
-    needsTeacher = true;
-    if (question.type === '단답형') {
-      const accepted = [question.answer, question.exampleAnswer, ...(question.acceptedAnswers || [])].map(normalizeAnswer).filter(Boolean);
-      const correct = Boolean(expected && accepted.includes(normalizeAnswer(response)));
-      const earned = correct ? maxScore : 0;
-      score += earned;
-      return { score: earned, maxScore, status: correct ? '예시 답 일치' : '교사 확인 필요', feedback: correct ? '예시 답안과 일치해요. 교사가 표현을 최종 확인해 주세요.' : `예시 답안: ${question.exampleAnswer || question.answer}. 다른 표현도 교사가 확인해 주세요.` };
-    }
-    const keywords = Array.isArray(question.keywords) ? question.keywords : [];
-    const normalizedResponse = normalizeAnswer(response);
-    const matchedKeywords = keywords.filter(keyword => normalizedResponse.includes(normalizeAnswer(keyword)));
-    const coverage = !response ? 0 : keywords.length ? matchedKeywords.length / keywords.length : response.length >= 40 ? 0.7 : response.length >= 16 ? 0.45 : 0.2;
-    const earned = Math.max(0, Math.min(maxScore, Math.round(maxScore * coverage)));
-    score += earned;
-    const detail = !response ? '답안이 비어 있어요. 교사 확인이 필요합니다.' : matchedKeywords.length ? `핵심어 ${matchedKeywords.length}개(${matchedKeywords.join(', ')})가 보여요. 풀이와 근거를 확인해 주세요.` : '핵심 개념과 근거를 교사가 직접 확인해 주세요.';
-    return { score: earned, maxScore, status: '교사 확인 필요', matchedKeywords, feedback: detail };
-  });
-  const correctCount = gradingDetails.filter(item => item.status === '정답' || item.status === '예시 답 일치').length;
-  const essayResult = gradingDetails[2];
-  const automaticFeedback = `${correctCount}개 문항에서 예시 답과 일치하는 내용을 찾았어요. ${essayResult?.feedback || ''} 점수와 피드백을 공개하기 전에 교사가 확인해 주세요.`;
-  return { score, automaticScore: score, needsTeacher, gradingDetails, automaticFeedback };
+  return gradeAssessmentSubmission(assessment, answers);
 }
 
 function getAssessmentStatus(assessmentId) {
@@ -574,6 +609,13 @@ async function handleApi(req, res, url) {
           if (question.type === '객관식') question.options = question.options.map(option => option.trim());
           else delete question.options;
           question.score = score;
+          if (question.type !== '객관식') {
+            const criteria = Array.isArray(question.partialCredit) ? question.partialCredit.filter(item => item && item.label && Array.isArray(item.keywords) && item.keywords.length && Number(item.points) > 0).map(item => ({ label: String(item.label).trim().slice(0, 180), keywords: item.keywords.map(String).map(word => word.trim()).filter(Boolean).slice(0, 8), points: Number(item.points) })) : [];
+            if (!criteria.length || criteria.reduce((sum, item) => sum + item.points, 0) !== score) return sendJson(res, 400, { error: `${index + 1}번 문항의 부분 점수 기준 합계가 문항 배점 ${score}점과 같아야 합니다.` });
+            if (question.type !== '객관식' && (!criteria.length || criteria.reduce((sum, item) => sum + item.points, 0) !== score)) return sendJson(res, 400, { error: `${index + 1}번 문항의 부분 점수 기준 합계가 배점과 같아야 합니다.` });
+        question.partialCredit = criteria;
+            question.keywords = [...new Set(criteria.flatMap(item => item.keywords))];
+          }
         }
         if (totalScore !== 100) return sendJson(res, 400, { error: `문항 배점 합계가 100점이어야 합니다. 현재 ${totalScore}점입니다.` });
         assessment.title = updated.title.trim(); assessment.unit = typeof updated.unit === 'string' ? updated.unit.trim() : assessment.unit;
