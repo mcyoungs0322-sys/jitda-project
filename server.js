@@ -581,6 +581,19 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { students: studentSummaries() });
   }
 
+  const resetStudentPasswordRoute = pathname.match(/^\/api\/students\/([^/]+)\/reset-password$/);
+  if (req.method === 'POST' && resetStudentPasswordRoute) {
+    if (!isTeacher) return sendJson(res, 403, { error: '교사만 학생 비밀번호를 초기화할 수 있습니다.' });
+    const username = decodeURIComponent(resetStudentPasswordRoute[1]);
+    const student = db.users[userKey('student', username)];
+    if (!student) return sendJson(res, 404, { error: '학생 계정을 찾을 수 없습니다.' });
+    Object.assign(student, passwordRecord('1234'), { mustChangePassword: true, passwordResetAt: new Date().toISOString(), passwordResetBy: session.user.username });
+    for (const [token, active] of sessions.entries()) if (active.userKey === userKey('student', username)) sessions.delete(token);
+    for (const attemptKey of loginAttempts.keys()) if (attemptKey.endsWith(`:student:${username}`)) loginAttempts.delete(attemptKey);
+    persist();
+    return sendJson(res, 200, { reset: true, username, mustChangePassword: true });
+  }
+
   if (req.method === 'POST' && pathname === '/api/generate-assessment') {
     if (!isTeacher) return sendJson(res, 403, { error: '교사 계정만 평가 초안을 만들 수 있습니다.' });
     const body = await readJson(req);
