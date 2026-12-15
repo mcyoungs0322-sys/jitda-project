@@ -35,3 +35,7 @@ alter table jaram_users enable row level security;
 alter table jaram_sessions enable row level security;
 alter table jaram_assessments enable row level security;
 alter table jaram_submissions enable row level security;
+
+-- 서버(비밀 키)가 표를 읽고 쓸 수 있게 권한을 줍니다.
+grant usage on schema public to service_role;
+grant all on table jaram_meta, jaram_users, jaram_sessions, jaram_assessments, jaram_submissions to service_role;
